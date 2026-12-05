@@ -56,4 +56,4 @@ offset_bottom = -5.0
 grow_vertical = 0
 text = "Apply"
 
-[connection signal="pressed" from="ApplyButton" to="." method="applyChanges"]
+[connection signal="pressed" from="ApplyButton" to="." method="ApplyChanges"]

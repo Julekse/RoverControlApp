@@ -16,8 +16,6 @@ public partial class ConfigMenu : Panel
     [Export]
     private TextEdit Placeholder1 = null!;
 
-    private bool[] SettingChanged = new bool[(int)ConfigSetting.Size];
-
     private Func<Task>[] SettingChangedActions = [];
 
     private enum ConfigSetting
@@ -29,44 +27,27 @@ public partial class ConfigMenu : Panel
 
 	public override void _Ready()
 	{
-        Array.Fill(SettingChanged, false);
-
         SettingChangedActions = [
             OnIndicatorBrightnessChanged,
             OnPlaceholder1Changed
         ];
 	}
 
-	public override void _EnterTree()
-	{
-		IndicatorBrightnessSlider.DragEnded += _ => MarkChanged(ConfigSetting.IndicatorBrightness);
-        Placeholder1.TextChanged += () => MarkChanged(ConfigSetting.Placeholder1);
-	}
-
-    private void MarkChanged(ConfigSetting setting)
-    {
-        SettingChanged[(int)setting] = true;
-    }
-
     public void setVisible(bool toggled_on)
     {
         Visible = toggled_on;
     }
 
-    public void applyChanges()
+    public void ApplyChanges()
     {
         for (int i=0; i<(int)ConfigSetting.Size; i++)
         {
-            if (SettingChanged[i])
+            if (SettingChangedActions[i] == null) 
             {
-                if (SettingChangedActions[i] == null) 
-                {
-                    EventLogger.LogMessage("ConfigMenu", EventLogger.LogLevel.Error, "Null function reference");
-                    continue;
-                }
-                SettingChangedActions[i]();
-                SettingChanged[i] = false;
+                EventLogger.LogMessage("ConfigMenu", EventLogger.LogLevel.Error, "Null function reference");
+                continue;
             }
+            SettingChangedActions[i]();
         }
     }
 
