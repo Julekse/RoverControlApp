@@ -2,11 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bg5326ykpps3x" path="res://MVVM/ViewModel/ConfigMenu.cs" id="1_eewab"]
 
-[node name="ConfigMenu" type="Panel" unique_id=1074875928 node_paths=PackedStringArray("IndicatorBrightnessSlider", "Placeholder1")]
+[node name="ConfigMenu" type="Panel" unique_id=1074875928 node_paths=PackedStringArray("IndicatorBrightnessLabel", "IndicatorBrightnessSlider", "Placeholder1")]
 custom_minimum_size = Vector2(150, 200)
-offset_right = 180.0
+offset_right = 223.0
 offset_bottom = 200.0
 script = ExtResource("1_eewab")
+IndicatorBrightnessLabel = NodePath("List/BrightnessLabel/Value")
 IndicatorBrightnessSlider = NodePath("List/Brightness")
 Placeholder1 = NodePath("List/Placeholder1")
 
@@ -19,10 +20,17 @@ offset_top = 5.0
 offset_right = 174.0
 offset_bottom = 142.0
 
-[node name="BrightnessLabel" type="Label" parent="List" unique_id=1078106349]
+[node name="BrightnessLabel" type="HBoxContainer" parent="List" unique_id=2014594693]
 layout_mode = 2
-text = "Indicator Brightness"
-horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="List/BrightnessLabel" unique_id=82263775]
+layout_mode = 2
+text = "Indicator Brightness: "
+
+[node name="Value" type="Label" parent="List/BrightnessLabel" unique_id=1497515835]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "5%"
 
 [node name="Brightness" type="HSlider" parent="List" unique_id=30036574]
 layout_mode = 2
@@ -51,7 +59,7 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 5.0
 offset_top = -35.0
-offset_right = 175.0
+offset_right = 218.0
 offset_bottom = -5.0
 grow_vertical = 0
 text = "Apply"
