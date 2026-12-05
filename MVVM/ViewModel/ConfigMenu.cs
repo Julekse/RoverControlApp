@@ -55,7 +55,7 @@ public partial class ConfigMenu : Panel
     {
         MqttClasses.IndicatorBrightness brightness = new MqttClasses.IndicatorBrightness
         {
-            brightness_value = (byte)IndicatorBrightnessSlider.Value
+            BrightnessValue = (byte)IndicatorBrightnessSlider.Value
         };
 
         await MqttNode.Singleton.EnqueueMessageAsync(LocalSettings.Singleton.Mqtt.TopicIndicatorBrightness,
