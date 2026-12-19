@@ -38,7 +38,7 @@ public partial class ConfigMenu : Panel
 
 	public override void _EnterTree()
 	{
-		IndicatorBrightnessSlider.DragEnded += _ => OnIndicatorBrightnessChanged();
+		IndicatorBrightnessSlider.ValueChanged += _ => OnIndicatorBrightnessChanged();
 	}
 
     public void setVisible(bool toggled_on)
