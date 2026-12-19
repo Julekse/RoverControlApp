@@ -41,7 +41,7 @@ public partial class ConfigMenu : Panel
 		IndicatorBrightnessSlider.ValueChanged += _ => OnIndicatorBrightnessChanged();
 	}
 
-    public void setVisible(bool toggled_on)
+    public void SetVisible(bool toggled_on)
     {
         Visible = toggled_on;
     }
